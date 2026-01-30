@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Career Journey — Prototype Hub</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="wrap">
+    <div class="appShell">
+      <div class="topbar">
+        <div class="brand">
+          <div class="logo">CJ</div>
+          <div>
+            <h1>Career Journey (Activation Prototype)</h1>
+            <p>DOTS → 3 stages → ACT mapping → Career Studio</p>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn ghost" href="phase1.html" id="goP1">Start Phase 1</a>
+          <a class="btn ghost" href="phase2.html" id="goP2">Phase 2</a>
+          <a class="btn ghost" href="phase3.html" id="goP3">Phase 3</a>
+          <a class="btn" href="roadmap.html" id="goCS">Career Studio</a>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h2>Flow (the “why”)</h2>
+          <p><b>Phase 1</b>: hiểu career development là <b>vòng lặp</b> (DOTS).</p>
+          <p><b>Phase 2</b>: phân biệt 3 stage bằng hành động: <b>Explore</b> (research) / <b>Develop</b> (build) / <b>Transition</b> (apply).</p>
+          <p><b>Phase 3</b>: map ACT1..ACT9 vào stage → roadmap <b>liền mạch</b>, dễ nhớ.</p>
+          <div class="progressBar" style="margin-top:12px"><div class="progressFill" id="hubProgress"></div></div>
+          <p style="margin-top:10px">Progress: <b id="hubTxt">0/19</b></p>
+          <p class="muted">MVP: no login, localStorage only. Tracking có thể gắn analytics (anonymous).</p>
+        </div>
+
+        <div class="card">
+          <h2>Supervisor-view checklist</h2>
+          <ul style="margin:10px 0 0 18px; color:var(--muted); line-height:1.6">
+            <li>Mobile-friendly interaction (tap + modal)</li>
+            <li>Unlock logic giữa các phase</li>
+            <li>Career Studio page (structure + placeholders)</li>
+            <li>Brand tone: RMIT colors + cute guide (Mochi)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tiles">
+        <a class="tile" href="phase1.html" id="tileP1">
+          <div class="tag">Phase 1</div>
+          <div class="bigTitle">Understand DOTS</div>
+          <div class="desc">Match 4 DOTS elements → hiểu career là vòng lặp refine.</div>
+        </a>
+
+        <a class="tile" href="phase2.html" id="tileP2">
+          <div class="tag">Phase 2</div>
+          <div class="bigTitle">Define 3 stages</div>
+          <div class="desc">Explore / Develop / Transition + mini check 6 items.</div>
+        </a>
+
+        <a class="tile" href="phase3.html" id="tileP3">
+          <div class="tag">Phase 3</div>
+          <div class="bigTitle">Map ACT1..ACT9</div>
+          <div class="desc">Assign activities into stage buckets → unlock Career Studio.</div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { getProgress, isPhaseUnlocked } from "./shared.js";
+    const p = getProgress();
+    const total = Object.keys(p).length;
+    document.getElementById("hubTxt").textContent = `${total}/19`;
+    document.getElementById("hubProgress").style.width = Math.min(100, Math.round(total/19*100)) + "%";
+    const lock = (el, msg)=>{
+      el.style.opacity = ".55"; el.style.pointerEvents = "auto";
+      el.addEventListener("click",(e)=>{ e.preventDefault(); alert(msg); });
+    };
+    if(!isPhaseUnlocked(2)){ lock(document.getElementById("goP2"), "Finish Phase 1 first."); lock(document.getElementById("tileP2"), "Finish Phase 1 first."); }
+    if(!isPhaseUnlocked(3)){ lock(document.getElementById("goP3"), "Finish Phase 1 + Phase 2 first."); lock(document.getElementById("tileP3"), "Finish Phase 1 + Phase 2 first."); }
+    if(!isPhaseUnlocked(4)){ lock(document.getElementById("goCS"), "Finish Phase 1–3 to unlock Career Studio."); }
+  </script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Phase 3 — Map Activities</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="wrap">
+    <div class="appShell">
+      <div class="topbar">
+        <div class="brand">
+          <div class="logo">P3</div>
+          <div>
+            <h1>Phase 3 — Map ACT1…ACT9</h1>
+            <p>Chọn stage cho mỗi activity → đủ 9/9 sẽ unlock Career Studio</p>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn ghost" href="index.html">Hub</a>
+          <a class="btn ghost" href="phase2.html">← Phase 2</a>
+          <a class="btn" href="roadmap.html">Open Career Studio</a>
+        </div>
+      </div>
+
+      <div class="phaseHeader">
+        <div class="phasePill p3">Goal: nối activity với stage để roadmap “liền mạch”</div>
+        <div style="min-width:220px">
+          <div class="progressBar"><div class="progressFill" id="p3Fill"></div></div>
+          <p style="margin:8px 0 0; color:var(--muted)">Correct: <b id="p3Txt">0/9</b></p>
+        </div>
+      </div>
+
+      <div class="grid2" style="margin-top:8px">
+        <div class="card">
+          <h2>Activities (tap to assign)</h2>
+          <p>Không drag để dễ mobile. Tap activity → chọn stage. Tap lại chip trong bucket để gỡ.</p>
+          <div class="toolbox" id="p3Pool"></div>
+        </div>
+
+        <div class="card">
+          <h2>Stage buckets</h2>
+          <p class="muted">Kiểu achievement icons + details — nhìn 1 phát biết flow.</p>
+          <div class="bucketRow">
+            <div class="bucketCard">
+              <div class="row spread"><b>Explore</b><span class="badgeTiny" id="bE">0</span></div>
+              <small>Research & options</small>
+              <div class="bucket" id="bucketExplore"></div>
+            </div>
+            <div class="bucketCard">
+              <div class="row spread"><b>Develop</b><span class="badgeTiny" id="bD">0</span></div>
+              <small>Build skills & evidence</small>
+              <div class="bucket" id="bucketDevelop"></div>
+            </div>
+            <div class="bucketCard">
+              <div class="row spread"><b>Transition</b><span class="badgeTiny" id="bT">0</span></div>
+              <small>Apply & interview</small>
+              <div class="bucket" id="bucketTransition"></div>
+            </div>
+          </div>
+
+          <div class="hr"></div>
+          <button class="btn" id="finishBtn" disabled>Finish Phase 3 → Unlock</button>
+          <p class="muted" style="margin:10px 0 0">Unlock condition: 9/9 correct. (demo lưu localStorage)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="phase3.js"></script>
+</body>
+</html>

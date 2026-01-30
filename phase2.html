@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Phase 2 — 3 Stages</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="wrap">
+    <div class="appShell">
+      <div class="topbar">
+        <div class="brand">
+          <div class="logo">P2</div>
+          <div>
+            <h1>Phase 2 — Explore / Develop / Transition</h1>
+            <p>Hiểu định nghĩa + làm mini check để unlock Phase 3</p>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn ghost" href="index.html">Hub</a>
+          <a class="btn ghost" href="phase1.html">← Phase 1</a>
+          <a class="btn" href="phase3.html">Next → Phase 3</a>
+        </div>
+      </div>
+
+      <div class="phaseHeader">
+        <div class="phasePill p2">Goal: phân biệt 3 stage bằng “verb” (research / build / apply)</div>
+        <div style="min-width:220px">
+          <div class="progressBar"><div class="progressFill" id="p2Fill"></div></div>
+          <p style="margin:8px 0 0; color:var(--muted)">Progress: <b id="p2Txt">0/6</b></p>
+        </div>
+      </div>
+
+      <div class="grid2" style="margin-top:8px">
+        <div class="card">
+          <div class="row" style="gap:10px; align-items:flex-start">
+            <div class="badgeTiny" style="background:rgba(255,183,3,.18); border-color:rgba(255,183,3,.35)">🔍</div>
+            <div>
+              <h2 style="margin:0 0 6px">Explore</h2>
+              <p style="margin:0">Tìm hiểu bản thân & options. Output: danh sách role/skills + direction sơ bộ.</p>
+              <p class="muted" style="margin:8px 0 0"><b>Example:</b> làm RIASEC, research 3 job titles, hỏi alumni.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row" style="gap:10px; align-items:flex-start">
+            <div class="badgeTiny" style="background:rgba(58,134,255,.16); border-color:rgba(58,134,255,.32)">🛠️</div>
+            <div>
+              <h2 style="margin:0 0 6px">Develop</h2>
+              <p style="margin:0">Xây kỹ năng + tạo evidence. Output: project, portfolio, feedback.</p>
+              <p class="muted" style="margin:8px 0 0"><b>Example:</b> học 1 skill 4 tuần, làm mini project, nhận review.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row" style="gap:10px; align-items:flex-start">
+            <div class="badgeTiny" style="background:rgba(255,92,138,.14); border-color:rgba(255,92,138,.30)">🚀</div>
+            <div>
+              <h2 style="margin:0 0 6px">Transition</h2>
+              <p style="margin:0">Đưa evidence ra thị trường: apply, interview, networking. Output: offer / next step.</p>
+              <p class="muted" style="margin:8px 0 0"><b>Example:</b> polish CV, mock interview, apply 5 jobs + follow up.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Mini Check (6 items)</h2>
+          <p>Chạm từng item → chọn stage. Đúng thì mở khóa item.</p>
+          <div class="toolbox" id="p2List"></div>
+          <div id="p2Stages" style="margin-top:12px; display:flex; gap:8px; align-items:center"></div>
+          <p class="muted" style="margin-top:10px">Tip: Nếu phân vân, hỏi “mình đang <b>research</b>, <b>build</b>, hay <b>apply</b>?”</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="phase2.js"></script>
+</body>
+</html>

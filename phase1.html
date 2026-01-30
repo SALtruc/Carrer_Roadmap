@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Phase 1 – DOTS</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div class="wrap">
+    <div class="appShell">
+      <div class="topbar">
+        <div class="brand">
+          <div class="logo">P1</div>
+          <div>
+            <h1>Phase 1 — DOTS</h1>
+            <p>Drag 4 cards into the correct zone</p>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn ghost" href="index.html">Hub</a>
+          <a class="btn" href="phase2.html">Next → Phase 2</a>
+        </div>
+      </div>
+
+      <div class="phaseHeader">
+        <div class="phasePill p1">Goal: hiểu DOTS như một vòng lặp</div>
+        <div style="min-width:220px">
+          <div class="progressBar"><div class="progressFill" id="p1Fill"></div></div>
+          <p style="margin:8px 0 0; color:var(--muted)">Progress: <b id="p1Txt">0/4</b></p>
+        </div>
+      </div>
+
+      <div class="stageRow">
+        <div class="card">
+          <h2>Cards</h2>
+          <p>Kéo từng card vào đúng ô. Drop đúng sẽ pop-up giải thích.</p>
+          <div class="toolbox" id="toolbox"></div>
+        </div>
+
+        <div class="card">
+          <h2>DOTS Zones</h2>
+          <div class="toolbox">
+            <div class="dropzone" data-accept="Self">
+              <b>Self</b><div class="hint">Reflect current position</div>
+            </div>
+            <div class="dropzone" data-accept="Opportunities">
+              <b>Opportunities</b><div class="hint">Research & explore options</div>
+            </div>
+            <div class="dropzone" data-accept="Decisions">
+              <b>Decisions</b><div class="hint">Plan & set goals</div>
+            </div>
+            <div class="dropzone" data-accept="Transitions">
+              <b>Transitions</b><div class="hint">Seek & secure opportunities</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="phase1.js"></script>
+</body>
+</html>
